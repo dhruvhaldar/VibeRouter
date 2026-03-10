@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeRouter 🗺️</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 2rem; max-width: 600px; margin: 0 auto; background: #0a0a0a; color: #ededed; }
+        button { background: #ededed; color: #0a0a0a; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; border-radius: 5px; margin-top: 10px;}
+        button:hover { background: #cccccc; }
+        pre { background: #1a1a1a; padding: 15px; border-radius: 5px; overflow-x: auto; color: #00ffcc;}
+    </style>
+</head>
+<body>
+    <h1>VibeRouter 🗺️</h1>
+    <p>Solving NP-Hard problems with pure vibes (and heuristics).</p>
+
+    <button onclick="calculateRoute()">Calculate Optimal Route</button>
+
+    <h2>Output:</h2>
+    <pre id="output">Click the button to route 5 global cities...</pre>
+
+    <script>
+        async function calculateRoute() {
+            const output = document.getElementById('output');
+            output.innerText = "Calculating (bending spacetime)...";
+
+            // Generating real global cities with their latitude and longitude coordinates
+            const demoLocations = [
+                { name: "New York, USA", lat: 40.7128, lon: -74.0060 },
+                { name: "London, UK", lat: 51.5074, lon: -0.1278 },
+                { name: "Tokyo, Japan", lat: 35.6895, lon: 139.6917 },
+                { name: "Sydney, Australia", lat: -33.8688, lon: 151.2093 },
+                { name: "Cape Town, South Africa", lat: -33.9249, lon: 18.4241 }
+            ];
+
+            try {
+                const response = await fetch('/api/calculate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ locations: demoLocations })
+                });
+
+                const data = await response.json();
+                output.innerText = JSON.stringify(data, null, 2);
+            } catch (error) {
+                output.innerText = "Error: The math was too hard.\n" + error;
+            }
+        }
+    </script>
+</body>
+</html>
