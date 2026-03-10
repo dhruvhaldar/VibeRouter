@@ -25,8 +25,14 @@ export default function handler(req, res) {
 
     const { locations } = req.body;
 
-    if (!locations || locations.length < 2) {
+    if (!locations || !Array.isArray(locations) || locations.length < 2) {
         return res.status(400).json({ error: 'Need at least 2 locations to form a route.' });
+    }
+
+    for (const loc of locations) {
+        if (typeof loc.lat !== 'number' || isNaN(loc.lat) || typeof loc.lon !== 'number' || isNaN(loc.lon)) {
+            return res.status(400).json({ error: 'All locations must have valid numeric lat and lon properties.' });
+        }
     }
 
     // The "Vibe Coder" Nearest Neighbor Algorithm
